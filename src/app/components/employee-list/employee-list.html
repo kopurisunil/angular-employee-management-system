@@ -1,0 +1,100 @@
+<input type="text" [(ngModel)]="searchText" placeholder="Search Employee">
+<br><br>
+
+<button (click)="showAddForm = !showAddForm">
+    Add Employee
+</button>
+
+<br><br>
+
+@if(showAddForm){
+
+<h3>Add Employee</h3>
+
+<input type="text" [(ngModel)]="newEmployee.name" placeholder="Name">
+
+<br><br>
+
+<input type="email" [(ngModel)]="newEmployee.email" placeholder="Email">
+
+<br><br>
+
+<input type="text" [(ngModel)]="newEmployee.username" placeholder="Username">
+
+<br><br>
+
+<button (click)="addEmployeeRecord()">
+    Save Employee
+</button>
+
+<hr>
+
+}
+
+<div class="container">
+    <h2>Employee Management System</h2>
+
+    <p>Total Employees: {{ employees.length }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>User Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for(emp of paginatedEmployees; track emp.id) {
+
+            <tr>
+                <td>{{ emp.id }}</td>
+                <td>{{ emp.name }}</td>
+                <td>{{ emp.email }}</td>
+                <td>{{ emp.username }}</td>
+                <td>
+                    <button (click)="editEmployee(emp)">Edit</button>
+                    <button (click)="deleteEmployee(emp.id)">Delete</button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+    @if(selectedEmployee){
+
+    <h3>Edit Employee</h3>
+
+    <input type="text" [(ngModel)]="selectedEmployee.name" placeholder="Name">
+
+    <br><br>
+
+    <input type="email" [(ngModel)]="selectedEmployee.email" placeholder="Email">
+
+    <br><br>
+
+    <button (click)="updateEmployee()">
+        Update Employee
+    </button>
+
+    }
+    <div class="pagination">
+
+        <button (click)="currentPage = currentPage - 1" [disabled]="currentPage === 1">
+            Previous
+        </button>
+
+        <span>
+            Page {{ currentPage }} of {{ totalPages }}
+        </span>
+
+        <button (click)="currentPage = currentPage + 1" [disabled]="currentPage === totalPages">
+            Next
+        </button>
+
+    </div>
+
+</div>
